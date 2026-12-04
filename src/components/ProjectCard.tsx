@@ -1,19 +1,41 @@
+/** A cover resized at build time by src/data/projectCovers.ts. */
+export interface OptimizedCover {
+  src: string;
+  srcSet?: string;
+  width?: number;
+  height?: number;
+}
+
+// How wide a card is drawn: 1 column on phones and at md, 2 at sm and lg, 3 at
+// xl, inside the main column beside the side nav.
+const COVER_SIZES =
+  "(min-width: 1280px) 30vw, (min-width: 1024px) 40vw, (min-width: 768px) 80vw, (min-width: 640px) 45vw, 100vw";
+
 interface ProjectCardProps {
   title: string;
   description: string;
-  image: any;
+  image: OptimizedCover | string;
   link: string;
   category: string;
+  /** Cards in the first row are above the fold: fetch them first, not lazily. */
+  priority?: boolean;
 }
 
-export default function ProjectCard({ title, description, image, link, category }: ProjectCardProps) {
-  const imgSrc = typeof image === 'object' && image !== null && 'src' in image ? image.src : image;
+export default function ProjectCard({ title, description, image, link, category, priority = false }: ProjectCardProps) {
+  const cover: OptimizedCover = typeof image === 'string' ? { src: image } : image;
 
   return (
     <a href={link} className="group flex flex-col gap-4">
       <div className="relative overflow-hidden rounded-lg">
         <img
-          src={imgSrc}
+          src={cover.src}
+          srcSet={cover.srcSet}
+          sizes={cover.srcSet ? COVER_SIZES : undefined}
+          width={cover.width}
+          height={cover.height}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+          decoding="async"
           alt={title}
           className="aspect-video w-full object-cover object-center transition-transform duration-500 ease-in-out group-hover:scale-105"
         />

@@ -3,12 +3,20 @@ import H1 from "../../components/h1.astro";
 import InfoLayout from "../../layouts/InfoLayout.astro";
 import ProjectList from "../../components/ProjectList";
 import { enProjects, enCategories } from "../../data/projectsData";
+import { withOptimizedCovers } from "../../data/projectCovers";
+
+// Nothing on this page depends on the request, so it is built once: the cover
+// variants then ship as static files from the CDN instead of being resized
+// by a serverless function on each visit.
+export const prerender = true;
+
+const projects = await withOptimizedCovers(enProjects);
 ---
 
 <InfoLayout title="Projects | Miles Sun" description="Explore my recent work in product planning, AI & software engineering, and user research & growth.">
   <div class="p-4 sm:pt-8 sm:px-12 pb-20 min-h-dvh">
     <H1> Projects </H1>
     {/* @ts-expect-error React component in Astro */}
-    <ProjectList client:load projects={enProjects} categories={enCategories} allCategory="All" locale="en" />
+    <ProjectList client:load projects={projects} categories={enCategories} allCategory="All" locale="en" />
   </div>
 </InfoLayout>
