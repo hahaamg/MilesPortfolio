@@ -1,6 +1,9 @@
 import { useState } from "react";
 import ProjectCard from "./ProjectCard";
 
+// The widest grid has three columns, so at most three cards are in the first row.
+const FIRST_ROW = 3;
+
 interface ProjectListProps {
   projects: any[];
   categories?: string[];
@@ -36,8 +39,8 @@ export default function ProjectList({
         ))}
       </div>
       <div className="mt-4 sm:mt-12 grid grid-cols-1 sm:max-md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-12">
-        {filtered.map((project) => (
-          <ProjectCard key={project.title} {...project} />
+        {filtered.map((project, index) => (
+          <ProjectCard key={project.title} {...project} priority={index < FIRST_ROW} />
         ))}
       </div>
     </>

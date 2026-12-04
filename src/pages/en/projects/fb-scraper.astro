@@ -1,4 +1,8 @@
 ---
+// Built once at deploy time, so its images ship as static files from the CDN
+// instead of being resized by a serverless function on first view.
+export const prerender = true;
+
 import ProjectLayout from "../../../layouts/ProjectLayout.astro";
 import ProjectGallery from "../../../components/project/ProjectGallery.astro";
 import HighlightCard from "../../../components/project/HighlightCard.astro";
