@@ -9,6 +9,7 @@ import DayBlocksCover from "../assets/DayBlocks cover.png";
 import cvaeCover from "../assets/masterthesis.png";
 import fbAutomationCover from "../assets/FB automation.png";
 import kahosimCover from "../assets/kahosim/cover.png";
+import petpulseCover from "../assets/petpulse/cover.webp";
 
 export interface ProjectItem {
   title: string;
@@ -27,6 +28,13 @@ export const enCategories = [
 ];
 
 export const zhProjects: ProjectItem[] = [
+  {
+    title: "PetPulse｜寵物電商 AI 營運決策系統",
+    description: "2026 全國大學校院 AI 數位貿易創新應用競賽 AI 貿易應用組第一名。以 5R 人群資產模型打造企業能持續使用的營運系統，從數據診斷、AI 內容到下一季計畫一次串起。",
+    image: petpulseCover,
+    link: "/projects/petpulse",
+    category: "產品規劃與設計"
+  },
   {
     title: "卡好審｜青年補助智慧申請與審核系統",
     description: "2026 梅竹黑客松創客組第二名。實地訪談承辦人拆解 72% 退件痛點，結合前端隱私 OCR 與 LINE 智慧引導，從源頭解決政府補助申請問題。",
@@ -107,6 +115,13 @@ export const zhProjects: ProjectItem[] = [
 ];
 
 export const enProjects: ProjectItem[] = [
+  {
+    title: "PetPulse | AI Operations Decision System for Pet E-Commerce",
+    description: "1st Place, AI Trade Application Track, 2026 National Intercollegiate AI Digital Trade Innovation Application Competition. A reusable operations system built on the 5R audience asset model, connecting data diagnosis, AI content and next quarter's plan.",
+    image: petpulseCover,
+    link: "/en/projects/petpulse",
+    category: "Product Planning & Design"
+  },
   {
     title: "Ka-Ho-Sim | Redesigning Youth Subsidy Applications at the Source",
     description: "2nd Place at the 2026 Meichu Hackathon. Discovered a 72% rejection bottleneck through field interviews, redesigning subsidy applications with on-device OCR and smart banking guides to fix errors at the source.",

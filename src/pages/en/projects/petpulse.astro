@@ -1,0 +1,109 @@
+---
+import ProjectLayout from "../../../layouts/ProjectLayout.astro";
+import ProjectGallery from "../../../components/project/ProjectGallery.astro";
+import SectionTitle from "../../../components/project/SectionTitle.astro";
+import HighlightCard from "../../../components/project/HighlightCard.astro";
+
+import cover from "../../../assets/petpulse/cover.webp";
+import dataInsight from "../../../assets/petpulse/data-insight.webp";
+import system from "../../../assets/petpulse/system.webp";
+import audienceOverview from "../../../assets/petpulse/audience-overview.webp";
+import aiSegment from "../../../assets/petpulse/ai-segment.webp";
+import portrait from "../../../assets/petpulse/portrait.webp";
+import tags from "../../../assets/petpulse/tags.webp";
+import automation from "../../../assets/petpulse/automation.webp";
+import plan from "../../../assets/petpulse/plan.webp";
+import closedLoop from "../../../assets/petpulse/closed-loop.webp";
+import outcomes from "../../../assets/petpulse/outcomes.webp";
+---
+
+<ProjectLayout
+  title="PetPulse | AI Operations Decision System for Pet E-Commerce"
+  tags={["1st Place, AI Digital Trade Competition", "Audience Assets (5R)", "E-Commerce Operations", "Data Analysis", "Applied AI"]}
+>
+  <div slot="aside" class="space-y-6">
+    <ProjectGallery
+      images={[
+        { src: cover, alt: "PetPulse final pitch cover", light: true },
+        { src: dataInsight, alt: "What the data really revealed: the gap is new visitors, not ad cost", light: true },
+        { src: audienceOverview, alt: "Audience asset overview: 5R distribution, upward flow and asset health", light: true },
+        { src: aiSegment, alt: "Conversational segmentation: one sentence becomes segment rules with live size and LTV", light: true },
+        { src: portrait, alt: "Audience portrait: lifecycle and category interest by TGI", light: true },
+        { src: tags, alt: "Tag system: 36 customer tags built on OneID", light: true },
+        { src: automation, alt: "Marketing automation: cart abandonment recovery journey", light: true },
+        { src: plan, alt: "Operations plan: Q3 target built from trend plus two acquisition and two retention actions", light: true },
+        { src: system, alt: "PetPulse turns strategies into actionable growth plans", light: true },
+        { src: closedLoop, alt: "Eight-step closed loop: program calculates, AI generates, humans review", light: true },
+        { src: outcomes, alt: "Expected Q3 outcomes: NT$375K incremental revenue", light: true },
+      ]}
+    />
+    <div class="grid grid-cols-3 gap-2">
+      <HighlightCard value="1st" label="AI Trade Application Track" />
+      <HighlightCard value="83" label="Teams nationwide" />
+      <HighlightCard value="NT$375K" label="Projected Q3 incremental revenue" />
+    </div>
+  </div>
+
+  <SectionTitle title="Read the Data Before the Brief" />
+  <p>
+    The brief came from the AI Trade Application Track of the 2026 National Intercollegiate AI Digital Trade Innovation Application Competition. The organizers handed us six months of back-office data from a pet supply brand's own online store and asked us to find where shoppers drop off across four stages (exposure, click, inquiry, order), then use AI to fix it.
+  </p>
+  <p>
+    The company said its problem was rising paid traffic costs. The data said otherwise. Visits from paid search and paid social each fell by more than 40% over six months, yet cost per order went down. Ads had not become more expensive; there were simply fewer of them. The real gap was new customers: their share dropped from 60.8% to 50.9%, and almost all revenue growth came from returning shoppers and subscriptions.
+  </p>
+  <p>
+    The biggest leak in the funnel was between visiting and adding to cart: nine in ten visitors left. Daily bounce rate barely correlated with conversion (r = 0.07), which told us people were not leaving at first glance. They read the product page and still found no reason to buy.
+  </p>
+
+  <SectionTitle title="Not Just a Strategy, a System They Can Keep Using" />
+  <p>
+    The usual move after a diagnosis is to write next quarter's strategy and call it done. My idea was different. If the company's problem is that new customers are not coming in while loyal ones carry revenue, what it needs is a tool for managing people over time, not a report that expires once it has been read.
+  </p>
+  <p>
+    So I built the system around Tencent Ads' <strong class="text-zinc-200">5R audience asset model</strong> (Reach, Respond, Resonate, Act, Rely), treating customers as an asset that can be grown and moved up a ladder, and connected diagnosis, planning, execution and feedback into one loop. When the company loads next month's data, the system recalculates the diagnosis and targets on its own.
+  </p>
+  <p class="border-l-2 border-zinc-500 pl-4 text-zinc-300 italic">
+    "Most teams handed in a strategy. We handed in a tool the company can keep using. That is what won us first place."
+  </p>
+
+  <SectionTitle title="Audience Assets: Where Each Group Is Stuck" />
+  <ul class="list-disc ml-6 space-y-2">
+    <li><strong class="text-zinc-200">Audience asset overview</strong>: members are layered by 5R, with size, 30-day change and upward flow for each layer, plus an asset health score across scale, depth, flow, value and stability. In the demo data, R4 to R5 converts at only 5.8%, the weakest step, while the 8.8% of customers in R5 bring in 60% of revenue.</li>
+    <li><strong class="text-zinc-200">OneID and tag system</strong>: one person's records across channels are merged into a single ID, then organized into 36 customer tags (fact, rule and model based), with tags flagged when coverage is too high or too low to tell people apart.</li>
+    <li><strong class="text-zinc-200">Conversational segmentation</strong>: a marketer describes the audience in one sentence, such as "cat owners who visited in the last 14 days and left items in their cart," and the system turns it into segment rules and instantly shows size, predicted LTV, subscription rate and reachability.</li>
+    <li><strong class="text-zinc-200">Portraits and strategy</strong>: TGI surfaces what makes a segment different from everyone else, and the system suggests which offer and channel can move that group up a layer.</li>
+    <li><strong class="text-zinc-200">Marketing automation</strong>: any segment can generate a journey in one click, such as a push 60 minutes after an abandoned cart and an email 24 hours later, with a holdout group to measure lift.</li>
+  </ul>
+  <p class="text-sm text-zinc-500">
+    Note: the competition dataset had no member or order-level records, so the audience screens use simulated data calibrated to the real totals. With member data from the company, they run on real records.
+  </p>
+
+  <SectionTitle title="AI Features: Code Does the Math, AI Writes the Content" />
+  <p>
+    The AI features map to the four funnel stages: long-tail keywords and SEO titles in Traditional Chinese, English and Japanese for exposure; lifestyle product images and attention heatmaps for clicks; structured product pages and pre-purchase Q&A for inquiries; personalized emails by segment for orders. There is also a natural-language data assistant for asking questions about the numbers.
+  </p>
+  <p>
+    What I cared about most was trust. <strong class="text-zinc-200">Every number is calculated by code; AI only produces text and images</strong>, returned in fixed fields. Code checks length, brand terms and claims, and a person approves, edits or rejects the output. Pre-purchase Q&A may only answer from the knowledge base and hands off to a human when it does not know, so the AI never makes promises on its own.
+  </p>
+
+  <SectionTitle title="Dashboard: From Diagnosis to Next Quarter's Plan" />
+  <p>
+    The four-stage view puts each stage's insight, AI strategy and September target on one card. The operations plan breaks the Q3 revenue target into natural trend plus two acquisition and two retention actions, each with a monthly focus and an end-of-month check. Targets use the six-month trend as a do-nothing baseline and only count lift above it, so growth that would have happened anyway is not claimed as impact.
+  </p>
+
+  <SectionTitle title="What I Owned" />
+  <ul class="list-disc ml-6 space-y-2">
+    <li><strong class="text-zinc-200">The audience asset direction</strong>: argued for delivering a reusable system built on the 5R model rather than a one-off strategy.</li>
+    <li><strong class="text-zinc-200">The audience asset modules</strong>: overview, OneID and tag system, portraits, conversational segmentation and segment strategy.</li>
+    <li><strong class="text-zinc-200">Every AI feature in the system</strong>: SEO titles, lifestyle images, product pages and Q&A, personalized emails and the data assistant, plus the code-calculates, AI-generates, human-reviews workflow.</li>
+    <li><strong class="text-zinc-200">The dashboard</strong>: the four-stage diagnosis and operations plan views.</li>
+  </ul>
+
+  <SectionTitle title="Outcome" />
+  <p>
+    Team ChangeZ (three members) won <strong>1st Place in the AI Trade Application Track</strong> with PetPulse. This year's competition drew 83 teams and 308 students from nearly 16 universities and colleges across Taiwan.
+  </p>
+  <p>
+    Our Q3 plan set a revenue target of NT$10.399M, with NT$375K coming from four new actions (long-tail SEO content, cart recovery, subscription churn alerts and cross-selling toys and home goods). Projected spend is NT$166K, so incremental revenue is about 2.3 times the investment.
+  </p>
+</ProjectLayout>

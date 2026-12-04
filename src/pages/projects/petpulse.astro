@@ -1,0 +1,109 @@
+---
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+import ProjectGallery from "../../components/project/ProjectGallery.astro";
+import SectionTitle from "../../components/project/SectionTitle.astro";
+import HighlightCard from "../../components/project/HighlightCard.astro";
+
+import cover from "../../assets/petpulse/cover.webp";
+import dataInsight from "../../assets/petpulse/data-insight.webp";
+import system from "../../assets/petpulse/system.webp";
+import audienceOverview from "../../assets/petpulse/audience-overview.webp";
+import aiSegment from "../../assets/petpulse/ai-segment.webp";
+import portrait from "../../assets/petpulse/portrait.webp";
+import tags from "../../assets/petpulse/tags.webp";
+import automation from "../../assets/petpulse/automation.webp";
+import plan from "../../assets/petpulse/plan.webp";
+import closedLoop from "../../assets/petpulse/closed-loop.webp";
+import outcomes from "../../assets/petpulse/outcomes.webp";
+---
+
+<ProjectLayout
+  title="PetPulse｜寵物電商 AI 營運決策系統"
+  tags={["AI 數位貿易競賽第一名", "人群資產 5R", "電商營運", "數據分析", "AI 應用"]}
+>
+  <div slot="aside" class="space-y-6">
+    <ProjectGallery
+      images={[
+        { src: cover, alt: "PetPulse 決賽簡報封面", light: true },
+        { src: dataInsight, alt: "數據真正揭露的問題：缺口在新客，不在廣告成本", light: true },
+        { src: audienceOverview, alt: "人群資產總覽：5R 分布、正向流轉與資產健康度", light: true },
+        { src: aiSegment, alt: "AI 對話圈選：一句話轉成圈選條件，即時算出人數與 LTV", light: true },
+        { src: portrait, alt: "人群畫像：生命週期與品類興趣的 TGI 分析", light: true },
+        { src: tags, alt: "標籤體系：OneID 合併後的 36 個客戶標籤", light: true },
+        { src: automation, alt: "營銷自動化：購物車放棄挽回旅程畫布", light: true },
+        { src: plan, alt: "營運計畫：Q3 目標由趨勢加上拉新、留存各兩項行動組成", light: true },
+        { src: system, alt: "PetPulse 把策略變成可執行的成長計畫", light: true },
+        { src: closedLoop, alt: "八步閉環：程式計算、AI 生成、人員審核", light: true },
+        { src: outcomes, alt: "Q3 預期成效：增量營收 NT$375K", light: true },
+      ]}
+    />
+    <div class="grid grid-cols-3 gap-2">
+      <HighlightCard value="第一名" label="AI 貿易應用組" />
+      <HighlightCard value="83 隊" label="全國報名隊伍" />
+      <HighlightCard value="37.5 萬" label="Q3 預估增量營收" />
+    </div>
+  </div>
+
+  <SectionTitle title="先看數據，再看題目說的問題" />
+  <p>
+    題目來自 2026 全國大學校院 AI 數位貿易創新應用競賽的「AI 貿易應用組」：主辦單位給一家寵物用品品牌官網 6 個月的後台數據，要我們從曝光、點擊、詢價、訂單四個階段找出流失環節，再用 AI 提出優化方案。
+  </p>
+  <p>
+    公司自己說的痛點是「付費流量成本上升」。我們把數據攤開來看，發現不是這樣：付費搜尋和付費社群的造訪量半年各掉了四成多，但每筆訂單的成本反而下降。廣告沒有變貴，是量變少了。真正的缺口在新客，新客占比從 60.8% 降到 50.9%，營收成長幾乎都靠回訪客和訂閱撐著。
+  </p>
+  <p>
+    漏斗上流失最嚴重的是造訪到加入購物車這一段，九成的人看完就走了。我們再算了每日跳出率和轉換率的相關性，只有 0.07，代表人不是一進站就離開，而是看完商品頁之後還是找不到買的理由。
+  </p>
+
+  <SectionTitle title="不只給策略，做成企業能一直用的系統" />
+  <p>
+    做完診斷之後，一般的做法是寫出下一季的策略，比賽就結束了。我提出的想法是：既然這家公司的問題是新客進不來、舊客撐營收，那真正需要的是一套能持續經營「人」的工具，而不是一份讀完就過期的報告。
+  </p>
+  <p>
+    所以我用騰訊廣告的 <strong class="text-zinc-200">5R 人群資產模型</strong>（觸達、回應、共鳴、行動、依賴）當主框架，把顧客當成可以累積、可以往上推進的資產來管理，再把診斷、計畫、執行和成效回饋串成一套系統。企業下個月換上新的後台數據，系統就會重算一次診斷和目標，不需要再找人從頭分析。
+  </p>
+  <p class="border-l-2 border-zinc-500 pl-4 text-zinc-300 italic">
+    「多數隊伍交出的是一份策略，我們交出的是一套能持續使用的工具。這是我們最後拿下第一名的關鍵。」
+  </p>
+
+  <SectionTitle title="人群資產：知道每一群人卡在哪裡" />
+  <ul class="list-disc ml-6 space-y-2">
+    <li><strong class="text-zinc-200">人群資產總覽</strong>：把會員依 5R 分層，看每一層的人數、30 天變化和往上一層的流轉率，並用規模、深度、流轉、價值、穩定五個面向評估資產健康度。示範數據中，R4 到 R5 的流轉只有 5.8%，是最弱的一段；8.8% 的依賴型顧客貢獻了 60% 的營收。</li>
+    <li><strong class="text-zinc-200">OneID 與標籤體系</strong>：把同一個人在不同管道的紀錄合併成一個 ID，再整理出 36 個客戶標籤，分成事實、規則、模型三類，並標出覆蓋率太高或太低、沒有區分力的標籤。</li>
+    <li><strong class="text-zinc-200">AI 對話圈選</strong>：行銷人員用一句話描述想找的人，例如「最近 14 天來過、加了購物車但沒結帳的貓奴」，系統轉成圈選條件，即時算出人數、預測 LTV、訂閱率和可觸達率。</li>
+    <li><strong class="text-zinc-200">人群畫像與策略</strong>：用 TGI 找出這群人和全體相比特別突出的特徵，再給出這群人卡在哪一層、建議用什麼優惠和管道把他們往上推。</li>
+    <li><strong class="text-zinc-200">營銷自動化</strong>：圈好的人群可以一鍵生成旅程，例如加購 60 分鐘後推播、24 小時後寄 EDM，並保留對照組量化成效。</li>
+  </ul>
+  <p class="text-sm text-zinc-500">
+    註：題目資料沒有會員與訂單明細，人群資產相關畫面使用依實際數據總量校準的模擬數據示範；企業提供會員資料後即可改用真實數據。
+  </p>
+
+  <SectionTitle title="AI 功能：數字由程式算，內容才交給 AI" />
+  <p>
+    AI 功能對應四大轉化階段：曝光用 AI 擴充長尾關鍵字、產出繁中、英文、日文 SEO 標題；點擊用 AI 生成情境主圖並預測注意力熱點；詢價把商品資料整理成詳情頁和購前問答；訂單依人群寫個人化 EDM。另外還有用自然語言問數據的「AI 數據問答」。
+  </p>
+  <p>
+    設計時我最在意的是可信度。所以系統分工很明確：<strong class="text-zinc-200">所有數字都由程式計算，AI 只負責產出文字和圖片</strong>，而且要照固定欄位回傳；程式先檢查字數、品牌與宣稱，再由人員決定採納、修正或否決。購前問答只能依問答庫回答，資料不足就轉真人客服，不讓 AI 自己承諾。
+  </p>
+
+  <SectionTitle title="Dashboard：從診斷到下一季計畫" />
+  <p>
+    四大階段頁把每一段的數據洞察、AI 策略和 9 月目標放在同一張卡上；營運計畫頁把 Q3 營收目標拆成「自然趨勢 + 拉新兩項 + 留存兩項」，每項行動都有每月重點和月底檢核。目標的算法是以 6 個月趨勢當「什麼都不做」的基線，效益只計算高於基線的部分，避免把本來就會發生的成長算成功勞。
+  </p>
+
+  <SectionTitle title="我負責的部分" />
+  <ul class="list-disc ml-6 space-y-2">
+    <li><strong class="text-zinc-200">提出人群資產的方向</strong>：主張不只交策略，而是以 5R 人群資產模型做成企業能持續使用的系統。</li>
+    <li><strong class="text-zinc-200">開發人群資產模組</strong>：人群資產總覽、OneID 與標籤體系、人群畫像、AI 對話圈選與人群策略。</li>
+    <li><strong class="text-zinc-200">開發系統所有 AI 功能</strong>：SEO 標題、情境主圖、詳情頁與購前問答、個人化 EDM、AI 數據問答等，以及「程式計算、AI 生成、人員審核」的流程設計。</li>
+    <li><strong class="text-zinc-200">開發 Dashboard</strong>：四大階段診斷與營運計畫等介面。</li>
+  </ul>
+
+  <SectionTitle title="結果" />
+  <p>
+    團隊 ChangeZ（三人）以 PetPulse 獲 <strong>2026 全國大學校院 AI 數位貿易創新應用競賽 AI 貿易應用組第一名</strong>。本屆共有全國近 16 所大專院校、83 隊、308 位學生報名。
+  </p>
+  <p>
+    我們提出的 Q3 營運計畫：營收目標 NT$1,039.9 萬，其中 NT$37.5 萬來自四項新行動（SEO 長尾內容、加購未結帳挽回、訂閱流失預警、玩具與居家用品交叉銷售），預估投入 NT$16.6 萬，增量營收約為投入的 2.3 倍。
+  </p>
+</ProjectLayout>
