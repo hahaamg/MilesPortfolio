@@ -117,7 +117,7 @@ export const zhProjects: ProjectItem[] = [
 export const enProjects: ProjectItem[] = [
   {
     title: "PetPulse | AI Operations Decision System for Pet E-Commerce",
-    description: "1st Place, AI Trade Application Track, 2026 National Intercollegiate AI Digital Trade Innovation Application Competition. A reusable operations system built on the 5R audience asset model, connecting data diagnosis, AI content and next quarter's plan.",
+    description: "1st Place, AI Trade Application Track, 2026 National Intercollegiate AI Trade Application Planning Competition. A reusable operations system built on the 5R audience asset model, connecting data diagnosis, AI content and next quarter's plan.",
     image: petpulseCover,
     link: "/en/projects/petpulse",
     category: "Product Planning & Design"
