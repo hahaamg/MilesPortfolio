@@ -217,7 +217,7 @@ category: "行銷/商業企劃"
 **檔案：** `src/pages/projects/Lingodrop.astro`
 **圖片：** `src/assets/Lingodrop_mockup.png`
 **標籤：** 語言學習、產品設計、Mobile App
-**外部連結：** https://lingodropapp.zeabur.app/
+**外部連結：** https://lingodrop-app.fly.dev
 
 #### 完整內文（頁面標題）
 LingoDrop：將日常語言輸入轉化為個人學習素材庫
