@@ -12,7 +12,7 @@ import n8npic from "../../../assets/n8npic.png";
 
 <ProjectLayout
   title="n8n Automated Marketing Reporting Workflow"
-  tags={["Automation", "API Integration", "GA4 + GSC"]}
+  tags={["Automation", "API Integration", "GA4 + GSC", "Google Workspace", "Affiliate Marketing"]}
 >
   <div slot="aside" class="space-y-6">
     <ProjectGallery
@@ -20,18 +20,59 @@ import n8npic from "../../../assets/n8npic.png";
     />
     <div class="grid grid-cols-3 gap-2">
       <HighlightCard value="80%" label="Manual Time Saved" />
-      <HighlightCard value="3+" label="Integrated APIs" />
-      <HighlightCard value="LLM" label="Automated Summaries" />
+      <HighlightCard value="2" label="Production Workflows" />
+      <HighlightCard value="40+" label="Connected Nodes" />
     </div>
   </div>
 
   <SectionTitle title="Project Background" />
   <p>
-    To eliminate repetitive manual reporting and avoid metric gaps, I designed and deployed an automated analytics pipeline orchestrated by n8n. The workflow eliminates the friction of repeatedly logging into Google Search Console and Google Analytics to export fragmented performance sheets. Utilizing OAuth2 authorization, cron webhook triggers, and Google Sheets synchronization, it compiles structured weekly dashboards covering traffic metrics, click-through rates, and keyword ranking shifts.
+    Running the travel blog kmileshow.com meant repeating the same routine every week: log into Google Search Console to export keyword and page reports, log into GA4 to export traffic and engagement data, then paste everything into Google Sheets and realign the columns. With the data split across separate dashboards, it was easy to miss a week entirely, and nothing accumulated into a comparable historical trend. Settling KKday affiliate commissions each month had the same problem — reconciling products and orders row by row from a downloaded report.
+  </p>
+  <p>
+    To solve this, I built self-hosted automation on <strong class="text-zinc-200">n8n</strong>, handing the entire fetch → normalize → write → notify sequence over to scheduled execution. Two workflows run in production today: <strong class="text-zinc-200">SEO weekly reporting</strong> and <strong class="text-zinc-200">KKday affiliate commission monthly reporting</strong>.
   </p>
 
-  <SectionTitle title="LLM Synthesis & Operational Impact" />
+  <SectionTitle title="Workflow 1: SEO & Traffic Weekly Report" />
   <p>
-    I integrated an LLM node into the pipeline to parse metric variances, identify SEO anomalies, and generate actionable executive summaries that automatically archive to Google Drive. This automation shaved off over 80% of routine reporting hours while institutionalizing a data-driven operating cadence. The workflow remains in active production, providing essential performance telemetry for content iterations and conversion optimization.
+    A Schedule Trigger fires every Monday. A single node holds the two parameters that matter — domain and lookback window (<code>domain</code>, <code>days</code>) — and every downstream node references it, so switching the monitored domain or changing the interval requires no node-by-node edits.
+  </p>
+  <ul class="list-disc ml-6 space-y-2">
+    <li><strong class="text-zinc-200">Three Search Console dimensions</strong>: OAuth2-authenticated calls straight to the Search Analytics API (<code>searchAnalytics/query</code>), run across the query, page, and date dimensions to collect clicks, impressions, CTR, and average position for keywords, pages, and the daily trend. The date range is computed dynamically with <code>$now.minus(days)</code>, so nothing needs editing week to week.</li>
+    <li><strong class="text-zinc-200">Three GA4 reports</strong>: the Google Analytics node pulls article engagement (page views, active users, views per user, event count), organic search performance by landing page (engagement rate, organic clicks, impressions, CTR, average position), and country distribution (active and new users, engaged sessions, sessions).</li>
+    <li><strong class="text-zinc-200">Field normalization</strong>: both APIs return nested payloads — GSC's <code>keys[]</code>, GA4's <code>dimensionValues</code> and <code>metricValues</code> arrays. Split Out unpacks them and Set nodes map each value to a named field with the correct type, so the resulting sheet columns are self-describing and ready for pivot analysis.</li>
+    <li><strong class="text-zinc-200">Batched writes to respect rate limits</strong>: the Google Sheets API throttles write frequency, so Split In Batches chunks the data into 25–100 rows per pass, paced by a Wait node, preventing a large keyword set from breaking the run mid-write.</li>
+    <li><strong class="text-zinc-200">Automatic file creation and archiving</strong>: the filename is composed from the week's date range, Google Drive is searched for an existing match, a new spreadsheet is created if none exists, and each report is written to its own tab (Queries, Pages, Dates) via Append or Update. The finished file is then moved into the Kmileshow_Data folder in Drive.</li>
+  </ul>
+  <p>
+    Append or Update was chosen over a plain append so the workflow stays re-runnable: if a run is interrupted and triggered again, existing rows are updated rather than duplicated.
+  </p>
+
+  <SectionTitle title="Workflow 2: KKday Affiliate Commission Monthly Report" />
+  <p>
+    The second workflow handles affiliate revenue reconciliation, and is event-driven — it reacts to a file arriving rather than to a fixed time.
+  </p>
+  <ul class="list-disc ml-6 space-y-2">
+    <li><strong class="text-zinc-200">Folder activity as the trigger</strong>: a Google Drive Trigger watches the Affiliates_ads folder and starts the run as soon as its contents change, with no fixed date to wait for and no manual execution.</li>
+    <li><strong class="text-zinc-200">Locating the latest report</strong>: the Drive API lists the spreadsheets in the folder, then a Code node filters for files whose name starts with "KKday" and that sit directly in that folder, sorts by creation time, and takes the newest. Months of accumulated reports don't confuse it.</li>
+    <li><strong class="text-zinc-200">Aggregation by product ID</strong>: the source export is a row-per-order ledger. A Code node groups on <code>prodOid</code> and accumulates order count, gross sales, and commission per product, turning line items into a product-level performance table that shows which products actually earn.</li>
+    <li><strong class="text-zinc-200">Two-tier writes</strong>: the aggregate goes to a master sheet that accumulates month-over-month trends, while the raw line items are kept in a detail sheet for traceability.</li>
+    <li><strong class="text-zinc-200">Generated HTML report email</strong>: a Code node computes total products, total orders, total commission, and average commission, injects them into a responsive HTML template (summary cards plus a product detail table), and a Gmail node sends it with the subject "KKday [month] report" — readable on mobile as well as desktop.</li>
+  </ul>
+
+  <SectionTitle title="Technical Highlights" />
+  <ul class="list-disc ml-6 space-y-2">
+    <li><strong class="text-zinc-200">Raw API calls, not just prebuilt nodes</strong>: Search Console queries and Drive file lookups are assembled by hand in HTTP Request nodes with OAuth2 credentials, giving full control over dimensions, date ranges, and query filters rather than being limited to a prebuilt node's parameters.</li>
+    <li><strong class="text-zinc-200">Centralized configuration</strong>: domain and lookback live in one Set node; folder and spreadsheet IDs are passed by node reference, keeping hard-coded values out of the graph and cutting maintenance cost.</li>
+    <li><strong class="text-zinc-200">Designed for quotas and reruns</strong>: batching, waits, and Append or Update together address write throttling and duplicate execution — two problems that only surface once a workflow actually runs in production.</li>
+    <li><strong class="text-zinc-200">Two trigger models</strong>: periodic analytics review runs on a schedule, while reconciliation that depends on an external file runs on an event, matching the design to how each dataset is produced.</li>
+  </ul>
+
+  <SectionTitle title="Impact" />
+  <p>
+    Since both workflows went live, the weekly and monthly cycles of manual exporting, column realignment, and row-by-row reconciliation require essentially no human involvement — roughly 80% of routine reporting time recovered, with no more gaps from a forgotten export. More importantly, GSC and GA4 data now accumulate in one spreadsheet as a comparable historical baseline, letting me track how a rewritten article moves in keyword rankings and use product-level commission data to decide where affiliate content is worth placing.
+  </p>
+  <p>
+    The system remains in active production and is my primary data source for evaluating content strategy and conversion performance.
   </p>
 </ProjectLayout>

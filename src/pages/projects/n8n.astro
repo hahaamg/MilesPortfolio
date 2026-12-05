@@ -12,7 +12,7 @@ import n8npic from "../../assets/n8npic.png";
 
 <ProjectLayout
   title="n8n 自動化行銷報表"
-  tags={["自動化", "API 整合", "GA + GSC"]}
+  tags={["自動化", "API 整合", "GA4 + GSC", "Google Workspace", "聯盟行銷"]}
 >
   <div slot="aside" class="space-y-6">
     <ProjectGallery
@@ -20,18 +20,59 @@ import n8npic from "../../assets/n8npic.png";
     />
     <div class="grid grid-cols-3 gap-2">
       <HighlightCard value="80%" label="人工時間節省" />
-      <HighlightCard value="3+" label="串接平台 API" />
-      <HighlightCard value="LLM" label="自動摘要報表" />
+      <HighlightCard value="2 套" label="持續運行工作流" />
+      <HighlightCard value="40+" label="節點串接" />
     </div>
   </div>
 
   <SectionTitle title="專案背景" />
   <p>
-    為提升部落格的數據追蹤效率，我設計並實作一套以 n8n 為核心的自動化報表流程，解決需頻繁登入 Google Search Console 手動抓取流量數據的痛點，避免資料遺漏並優化行銷決策效率。此專案整合多個平台 API，包括 Google Analytics 與 Search Console，透過 OAuth2 認證、Webhook 排程與 Google Sheets 儲存機制，自動生成每週流量與關鍵字排名報表。
+    經營旅遊部落格 kmileshow.com 時，每週的數據檢視都要重複同一套動作：登入 Google Search Console 匯出關鍵字與頁面報表、登入 GA4 匯出流量與互動數據、再貼進 Google Sheets 對齊欄位。資料分散在不同後台，手動匯出容易漏抓某一週，也無法累積成可比較的歷史趨勢。月底結算 KKday 聯盟行銷佣金時同樣如此，要從下載的報表逐筆比對商品與訂單。
+  </p>
+  <p>
+    為解決這件事，我以 <strong class="text-zinc-200">n8n</strong> 自架自動化流程，把「抓資料、整理欄位、寫入試算表、通知」整段流程交給排程執行。目前共有兩套工作流持續運行：<strong class="text-zinc-200">SEO 週報自動化</strong>與 <strong class="text-zinc-200">KKday 聯盟佣金月報自動化</strong>。
   </p>
 
-  <SectionTitle title="LLM 整合與成效" />
+  <SectionTitle title="工作流一：SEO 與流量週報自動化" />
   <p>
-    我更進一步導入 LLM 分析摘要結果，協助判讀每週 SEO 表現，並定時歸檔至 Google Drive。這不僅大幅節省 80% 的人工作業時間，也讓我在實作過程中熟悉以數據驅動產品優化的日常營運節奏與工具鏈整合。此系統目前仍持續運行，作為我評估內容策略與廣告轉換成效的重要依據。
+    此流程以 Schedule Trigger 設定每週一觸發，單一節點集中管理網域與統計天數（domain、days）兩個參數，其餘節點全部引用此設定，更換觀測網域或調整區間時不需逐一修改。
+  </p>
+  <ul class="list-disc ml-6 space-y-2">
+    <li><strong class="text-zinc-200">Search Console 三種維度</strong>：以 OAuth2 認證直接呼叫 Search Analytics API（<code>searchAnalytics/query</code>），分別以關鍵字、頁面、日期三種維度取得資料，取得關鍵字的點擊、曝光、CTR、平均排名，以及頁面與逐日趨勢。</li>
+    <li><strong class="text-zinc-200">GA4 三份報表</strong>：透過 Google Analytics 節點取得文章互動數據（瀏覽數、活躍使用者、人均瀏覽、事件數）、自然搜尋成效（互動率、自然搜尋點擊、曝光、CTR、平均排名，以到達頁為維度），以及國家分布（活躍與新使用者、互動工作階段、工作階段數）。</li>
+    <li><strong class="text-zinc-200">欄位正規化</strong>：API 回傳為嵌套結構（GSC 的 <code>keys[]</code>、GA4 的 <code>dimensionValues</code> 與 <code>metricValues</code> 陣列），以 Split Out 展開後再用 Set 節點逐一對應為具名欄位與正確型別，讓寫入試算表的欄位語意明確、可直接做樞紐分析。</li>
+    <li><strong class="text-zinc-200">分批寫入避免超限</strong>：Google Sheets API 有寫入頻率限制，因此以 Split In Batches 將資料切為每批 25～100 筆，搭配 Wait 節點控制節奏，避免大量關鍵字一次寫入時被限流中斷。</li>
+    <li><strong class="text-zinc-200">自動建立與歸檔檔案</strong>：以當週日期區間組成檔名，先用 Google Drive 搜尋是否已有對應檔案，沒有則建立新試算表，取得 ID 後將各份報表以「新增或更新」寫入對應工作表（Queries、Pages、Dates 等），最後把檔案移入雲端資料夾集中保存。</li>
+  </ul>
+  <p>
+    採用「新增或更新」而非單純新增，是為了讓流程可重跑：若某次執行中斷後重新觸發，同一列資料會被更新而不會產生重複紀錄。
+  </p>
+
+  <SectionTitle title="工作流二：KKday 聯盟佣金月報自動化" />
+  <p>
+    第二套流程處理聯盟行銷的收益結算，改以「檔案到達即處理」的事件驅動設計，而非固定時間排程。
+  </p>
+  <ul class="list-disc ml-6 space-y-2">
+    <li><strong class="text-zinc-200">以資料夾變動作為觸發</strong>：Google Drive Trigger 監看雲端資料夾，偵測到內容更新即啟動，不需等到固定日期，也不需人工按下執行。</li>
+    <li><strong class="text-zinc-200">自動挑出最新報表</strong>：呼叫 Drive API 列出資料夾內的試算表，再以 Code 節點篩出檔名以「KKday」開頭、且直屬該資料夾的檔案，依建立時間排序後取最新一份。資料夾中累積多個月份的報表時，流程仍能正確鎖定當期檔案。</li>
+    <li><strong class="text-zinc-200">以商品 ID 彙總</strong>：原始報表為逐筆訂單明細，Code 節點以 <code>prodOid</code> 作為鍵值分組，累加各商品的訂單數、成交金額與佣金，將明細轉為商品層級的績效表，用以判斷哪些商品真正帶來收益。</li>
+    <li><strong class="text-zinc-200">雙層寫入</strong>：彙總結果寫入總表累積跨月份趨勢，原始明細另存明細表保留追溯依據。</li>
+    <li><strong class="text-zinc-200">自動產生 HTML 報表信</strong>：Code 節點計算商品總數、訂單總數、總佣金與平均佣金，套入含 RWD 樣式的 HTML 模板（含摘要卡片與商品明細表格），再由 Gmail 節點以「KKday X 月報表」為主旨寄出，手機開信同樣易讀。</li>
+  </ul>
+
+  <SectionTitle title="技術重點" />
+  <ul class="list-disc ml-6 space-y-2">
+    <li><strong class="text-zinc-200">直接呼叫 API 而非僅用現成節點</strong>：Search Console 與 Drive 檔案查詢皆以 HTTP Request 節點搭配 OAuth2 憑證自行組裝請求，能完整控制維度、日期區間與查詢條件，不受現成節點的參數限制。</li>
+    <li><strong class="text-zinc-200">參數集中管理</strong>：網域與天數抽成單一 Set 節點，資料夾 ID 與試算表 ID 以節點引用傳遞，降低多處硬編碼造成的維護成本。</li>
+    <li><strong class="text-zinc-200">考慮 API 配額與可重跑性</strong>：以分批、等待與「新增或更新」的組合，處理寫入限流與重複執行兩個實際運行時才會遇到的問題。</li>
+    <li><strong class="text-zinc-200">兩種觸發模式</strong>：週期性的數據檢視採排程觸發，依賴外部檔案的結算流程採事件觸發，依資料產生方式選擇對應設計。</li>
+  </ul>
+
+  <SectionTitle title="成效" />
+  <p>
+    兩套流程上線後，原本每週與每月各需一段時間的手動匯出、對齊欄位與逐筆比對作業幾乎不再需要人工介入，節省約 80% 的例行報表時間，資料也不再因忘記匯出而出現缺漏。更重要的是，GSC 與 GA4 的數據被持續累積在同一份試算表中，形成可比較的歷史基準，讓我能觀察單篇文章改寫後的關鍵字排名變化，並以商品層級的佣金數據決定聯盟行銷的內容配置。
+  </p>
+  <p>
+    此系統目前仍持續運行，是我評估內容策略與轉換成效的主要資料來源。
   </p>
 </ProjectLayout>
